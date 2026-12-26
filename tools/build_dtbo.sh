@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
-# Build dtbo_b_magic9_144_v3_uniform_c9.img from the patched DTS sources.
+# Build dtbo.img from the patched DTS sources.
 #
 # Requirements: bash, device-tree-compiler (dtc), python3, sha256sum
 # Usage:
-#   tools/build_dtbo.sh /path/to/stock_dtbo_b.img /path/to/out.img
+#   tools/build_dtbo.sh /path/to/stock_dtbo.img /path/to/dtbo.img
 #
-# The stock dtbo_b dump is device-specific (MAGIC9 panel); use your own
-# read-only dump of /dev/block/by-name/dtbo_b (24 MiB). It is never modified.
+# The stock dtbo dump is device-specific (MAGIC9 panel); use your own
+# read-only dump of the dtbo partition of your Android slot (dtbo_a or dtbo_b,
+# 24 MiB). It is never modified.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-STOCK="${1:?usage: build_dtbo.sh <stock_dtbo_b.img> <out.img>}"
-OUT="${2:-$ROOT/dtbo_b_magic9_144_v3_uniform_c9.img}"
+STOCK="${1:?usage: build_dtbo.sh <stock_dtbo.img> <dtbo.img>}"
+OUT="${2:-$ROOT/dtbo.img}"
 VARIANT="${VARIANT:-v3}"
 WORK="$ROOT/build/$VARIANT"
 mkdir -p "$WORK"
